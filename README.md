@@ -31,6 +31,8 @@ This template uses only what you enter. It does not call AI or invent requiremen
 
 ## Preview
 
+[Watch the short recorded WordPress demonstration (MP4)](https://github.com/oden-wq/deffe-project-brief-wordpress/releases/download/v1.0.1/demo.mp4). It shows real input changes, calculation and light/dark mode.
+
 ![Desktop calculator](docs/desktop-light.png)
 
 ![Mobile calculator in dark mode](docs/mobile-dark.png)

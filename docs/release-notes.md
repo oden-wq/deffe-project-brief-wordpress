@@ -14,3 +14,5 @@ Related project: [Deffe — build and develop your website project](https://deff
 This is a GitHub release, **not** an approved WordPress.org directory listing.
 
 SHA256: `a3c2feafddc524b2975fb82d1154dade16a7bf64cbc7509b542d96905a337aac`
+
+[Watch the recorded WordPress demo (MP4)](https://github.com/oden-wq/deffe-project-brief-wordpress/releases/download/v1.0.1/demo.mp4).
