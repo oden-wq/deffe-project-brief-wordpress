@@ -10,8 +10,10 @@
 - Browser fallback used because managed OpenClaw browser tool was unavailable in the worker. **Not** reported as managed-browser or cross-browser testing.
 - GitHub release is separate from WordPress.org directory review. No directory submission/approval claimed here.
 
-Release ZIP SHA256: `bdec0db4994869a89d9db5ed3fe7d23c74003c12044b06a9e0e031d98d787efa`.
+Release ZIP SHA256: `a3c2feafddc524b2975fb82d1154dade16a7bf64cbc7509b542d96905a337aac`.
 
 Markdown output preserves supplied goals and marks unprovided sections “To be decided.” HTML-like project names are displayed as text and escaped in the Markdown export.
 
 Uninstall/deactivation and reinstall of the same ZIP succeeded; Plugin Check was rerun after reinstall and again reported no errors.
+
+Version 1.0.1: rebuilt and reinstalled exact ZIP after changing output to readonly textarea values. Emoji/flag/HTML-like visitor text tested; no WordPress emoji image fetches or other external requests. All functional/browser checks repeated successfully. Result height adapts to viewport changes.

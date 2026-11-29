@@ -3,7 +3,7 @@
  * Plugin Name: Deffe Project Brief
  * Plugin URI: https://github.com/oden-wq/deffe-project-brief-wordpress
  * Description: Create a downloadable Markdown project brief from your own goals, scope and acceptance criteria. No AI calls or uploads.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: WebFinance
@@ -21,8 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Register the local widget assets. */
 function dpb_register_assets() {
-	wp_register_style( 'deffe-project-brief', plugins_url( 'assets/widget.css', __FILE__ ), array(), '1.0.0' );
-	wp_register_script( 'deffe-project-brief', plugins_url( 'assets/widget.js', __FILE__ ), array(), '1.0.0', true );
+	wp_register_style( 'deffe-project-brief', plugins_url( 'assets/widget.css', __FILE__ ), array(), '1.0.1' );
+	wp_register_script( 'deffe-project-brief', plugins_url( 'assets/widget.js', __FILE__ ), array(), '1.0.1', true );
 }
 add_action( 'wp_enqueue_scripts', 'dpb_register_assets' );
 
@@ -56,7 +56,7 @@ function dpb_render( $atts = array() ) {
 	);
 	ob_start();
 	?>
-<section class="wfp-tool dpb-tool" aria-label="<?php echo esc_attr__( 'Deffe Project Brief', 'deffe-project-brief' ); ?>" data-messages="<?php echo esc_attr( wp_json_encode( $messages ) ); ?>">
+<section class="wfp-tool wp-exclude-emoji dpb-tool" aria-label="<?php echo esc_attr__( 'Deffe Project Brief', 'deffe-project-brief' ); ?>" data-messages="<?php echo esc_attr( wp_json_encode( $messages ) ); ?>">
 <h3><?php esc_html_e( 'Deffe Project Brief', 'deffe-project-brief' ); ?></h3>
 <p><?php esc_html_e( 'This template uses only what you enter. It does not call AI or invent requirements. Download and review the brief before sharing it; nothing is stored by the plugin.', 'deffe-project-brief' ); ?></p>
 <form>
@@ -69,8 +69,8 @@ Accessible mobile layout</textarea></label>
 <label class="wfp-wide"><span><?php esc_html_e( 'Acceptance criteria', 'deffe-project-brief' ); ?></span><textarea data-field="success" maxlength="4000" rows="3">A visitor can compare three options without an account</textarea></label>
 <div class="wfp-wide wfp-actions"><button type="submit"><?php esc_html_e( 'Calculate', 'deffe-project-brief' ); ?></button><button type="button" data-action="download" disabled><?php esc_html_e( 'Download result', 'deffe-project-brief' ); ?></button></div>
 </form>
-<p class="wfp-error" role="alert" data-error></p>
-<div class="wfp-result"><p role="status" aria-live="polite" data-status><?php esc_html_e( 'Enter your values, then select Calculate.', 'deffe-project-brief' ); ?></p><pre data-result tabindex="0" hidden></pre></div>
+<p class="wfp-error wp-exclude-emoji" role="alert" data-error></p>
+<div class="wfp-result"><p class="wp-exclude-emoji" role="status" aria-live="polite" data-status><?php esc_html_e( 'Enter your values, then select Calculate.', 'deffe-project-brief' ); ?></p><textarea class="wp-exclude-emoji" data-result readonly aria-label="<?php echo esc_attr__( 'Calculated result', 'deffe-project-brief' ); ?>" hidden></textarea></div>
 <noscript><p><?php esc_html_e( 'JavaScript is needed for this local calculator. No inputs are sent to a server.', 'deffe-project-brief' ); ?></p></noscript>
 <?php if ( in_array( strtolower( $atts['show_link'] ), array( 'yes', 'true', '1' ), true ) ) : ?>
 <p><a href="https://deffe.com/"><?php esc_html_e( 'Deffe — build and develop your website project', 'deffe-project-brief' ); ?></a></p>

@@ -1,4 +1,4 @@
-## Deffe Project Brief 1.0.0
+## Deffe Project Brief 1.0.1
 
 Create a downloadable Markdown project brief from your own goals, scope and acceptance criteria. No AI calls or uploads.
 
@@ -13,4 +13,4 @@ Related project: [Deffe — build and develop your website project](https://deff
 
 This is a GitHub release, **not** an approved WordPress.org directory listing.
 
-SHA256: `bdec0db4994869a89d9db5ed3fe7d23c74003c12044b06a9e0e031d98d787efa`
+SHA256: `a3c2feafddc524b2975fb82d1154dade16a7bf64cbc7509b542d96905a337aac`
