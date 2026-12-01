@@ -3,7 +3,7 @@
  * Plugin Name: Deffe Project Brief
  * Plugin URI: https://github.com/oden-wq/deffe-project-brief-wordpress
  * Description: Create a downloadable Markdown project brief from your own goals, scope and acceptance criteria. No AI calls or uploads.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: WebFinance
@@ -12,7 +12,7 @@
  * License URI: https://opensource.org/license/mit/
  * Text Domain: deffe-project-brief
  *
- * @package dpb
+ * @package deffe_project_brief
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,11 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Register the local widget assets. */
-function dpb_register_assets() {
-	wp_register_style( 'deffe-project-brief', plugins_url( 'assets/widget.css', __FILE__ ), array(), '1.0.1' );
-	wp_register_script( 'deffe-project-brief', plugins_url( 'assets/widget.js', __FILE__ ), array(), '1.0.1', true );
+function deffe_project_brief_register_assets() {
+	wp_register_style( 'deffe-project-brief', plugins_url( 'assets/widget.css', __FILE__ ), array(), '1.0.2' );
+	wp_register_script( 'deffe-project-brief', plugins_url( 'assets/widget.js', __FILE__ ), array(), '1.0.2', true );
 }
-add_action( 'wp_enqueue_scripts', 'dpb_register_assets' );
+add_action( 'wp_enqueue_scripts', 'deffe_project_brief_register_assets' );
 
 /**
  * Render an independent local-only calculator.
@@ -32,9 +32,9 @@ add_action( 'wp_enqueue_scripts', 'dpb_register_assets' );
  * @param array $atts Shortcode attributes.
  * @return string Widget HTML.
  */
-function dpb_render( $atts = array() ) {
+function deffe_project_brief_render( $atts = array() ) {
 	$atts = shortcode_atts( array( 'show_link' => 'no' ), $atts, 'deffe_project_brief' );
-	dpb_register_assets();
+	deffe_project_brief_register_assets();
 	wp_enqueue_style( 'deffe-project-brief' );
 	wp_enqueue_script( 'deffe-project-brief' );
 	$messages = array(
@@ -56,7 +56,7 @@ function dpb_render( $atts = array() ) {
 	);
 	ob_start();
 	?>
-<section class="wfp-tool wp-exclude-emoji dpb-tool" aria-label="<?php echo esc_attr__( 'Deffe Project Brief', 'deffe-project-brief' ); ?>" data-messages="<?php echo esc_attr( wp_json_encode( $messages ) ); ?>">
+<section class="wfp-tool wp-exclude-emoji deffe_project_brief-tool" aria-label="<?php echo esc_attr__( 'Deffe Project Brief', 'deffe-project-brief' ); ?>" data-messages="<?php echo esc_attr( wp_json_encode( $messages ) ); ?>">
 <h3><?php esc_html_e( 'Deffe Project Brief', 'deffe-project-brief' ); ?></h3>
 <p><?php esc_html_e( 'This template uses only what you enter. It does not call AI or invent requirements. Download and review the brief before sharing it; nothing is stored by the plugin.', 'deffe-project-brief' ); ?></p>
 <form>
@@ -79,4 +79,4 @@ Accessible mobile layout</textarea></label>
 	<?php
 	return ob_get_clean();
 }
-add_shortcode( 'deffe_project_brief', 'dpb_render' );
+add_shortcode( 'deffe_project_brief', 'deffe_project_brief_render' );

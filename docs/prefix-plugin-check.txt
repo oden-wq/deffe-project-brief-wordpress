@@ -1,0 +1,5 @@
+WordPress 7.1.5 / PHP 8.5.3 / Plugin Check 2.2.0
+Fresh SQLite QA installation; WP_DEBUG=true. Exact release ZIP installed and activated.
+Success: Checks complete. No errors found.
+WP-CLI bundled dependency emits PHP 8.5 deprecation notices; no plugin findings.
+SHA256 00a8e226d3ce37d1c4d96c5edbdabc474a4fafe16940f19f42a3b5984f7f90e5
