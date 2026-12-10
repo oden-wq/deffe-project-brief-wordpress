@@ -1,5 +1,5 @@
 === Deffe Project Brief ===
-Contributors: oden-wq
+Contributors: odenwebfinance
 Tags: calculator, planning, shortcode
 Requires at least: 6.5
 Tested up to: 7.2
